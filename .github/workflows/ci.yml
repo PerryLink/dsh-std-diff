@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  gates:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Copyright Guard (no real GB fixtures)
+        run: node scripts/check-no-real-gb.mjs
+      - name: Offline Dual Gate
+        run: node scripts/verify-offline.mjs
+      - name: Unit Tests
+        run: node --test "test/*.test.mjs"

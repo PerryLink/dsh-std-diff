@@ -1,0 +1,99 @@
+{
+  "name": "dsh-std-diff",
+  "version": "0.1.0",
+  "description": "Offline-first BYOD Chinese standards (GB, GB/T, T/) clause parser, modal-verb and unit diff engine, and multi-standard comparison matrix for DeepSeek Harness.",
+  "author": "PerryLink",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/dsh-std-diff.git"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-std-diff#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-std-diff/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./core": "./lib/core.mjs",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.mjs",
+    "lib",
+    "fixtures",
+    "cordis.patch.yml",
+    "README.md",
+    "README-en.md",
+    "docs/*.md",
+    "locale/*.json",
+    "SECURITY.md",
+    "PRIVACY.md",
+    "ARCHITECTURE.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "THIRD_PARTY_NOTICES.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "icon": "icon.svg",
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "capabilities": [
+      "tools:register"
+    ],
+    "labels": [
+      "compliance",
+      "standards",
+      "diff",
+      "offline"
+    ]
+  },
+  "dshWorkshop": {
+    "schema": "omdsh-workshop-package/v1",
+    "type": "plugin",
+    "integration": {
+      "protocol": "harness-profile",
+      "artifact": "cordis.patch.yml"
+    },
+    "permissions": [
+      "filesystem:read",
+      "credentials:none",
+      "network:none"
+    ]
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "standards",
+    "gb-t",
+    "diff",
+    "compliance",
+    "offline"
+  ],
+  "engines": {
+    "node": ">=24.9.0 <25",
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.5 || ~4.2.0-alpha.3",
+    "@deepseek-ai/dsh-tools": ">=0.2.0-0 <0.4.0-0"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "verify:offline": "node scripts/verify-offline.mjs",
+    "check:no-real-gb": "node scripts/check-no-real-gb.mjs",
+    "check": "node scripts/check-no-real-gb.mjs && node scripts/verify-offline.mjs && node --test \"test/*.test.mjs\""
+  }
+}

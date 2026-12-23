@@ -1,0 +1,54 @@
+// index.mjs — dsh-std-diff Cordis 插件入口（network:none，纯离线 BYOD）。
+
+import { defineTool } from '@deepseek-ai/dsh-tools'
+import {
+  STD_DIFF_DISCLAIMER,
+  compareNumericUnits,
+  detectModalShift,
+  diffStandards,
+  normalizeGbtHeading,
+  parseStandardClauses,
+} from './lib/core.mjs'
+
+export const name = 'std-diff'
+export const inject = ['tools']
+
+export function makeStdDiffCompareTool() {
+  return defineTool({
+    name: 'std_diff_compare',
+    description:
+      'Compare a baseline standard text (BYOD GB / GB/T / T/) against one or more target standard texts offline, reporting GB/T 1.1 heading normalization, modal-verb force shifts, unit-normalized numeric diffs with >100x anomaly alerts, SEP patent disclosures, OCR gaps, and Standardization Law Art. 21 hierarchy warnings.',
+    parameters: {
+      baseline: {
+        type: 'json',
+        required: true,
+        description: '{ stdCode, title?, text } for the baseline standard.',
+      },
+      targets: {
+        type: 'json',
+        required: true,
+        description: 'Array of { stdCode, title?, text } for one or more target standards.',
+      },
+    },
+    async execute(args) {
+      const req = args ?? {}
+      if (!req.baseline || !Array.isArray(req.targets) || req.targets.length === 0) {
+        return { ok: false, error: 'baseline and non-empty targets[] are required' }
+      }
+      return { ok: true, result: diffStandards(req.baseline, req.targets) }
+    },
+  })
+}
+
+export function apply(ctx) {
+  ctx.effect(() => ctx.tools.register(makeStdDiffCompareTool()), 'std-diff: std_diff_compare')
+}
+
+export {
+  STD_DIFF_DISCLAIMER,
+  normalizeGbtHeading,
+  parseStandardClauses,
+  detectModalShift,
+  compareNumericUnits,
+  diffStandards,
+}
