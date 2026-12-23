@@ -3,6 +3,7 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import {
   STD_DIFF_DISCLAIMER,
+  buildOfficialLookupHint,
   compareNumericUnits,
   detectModalShift,
   diffStandards,
@@ -46,6 +47,7 @@ export function apply(ctx) {
 
 export {
   STD_DIFF_DISCLAIMER,
+  buildOfficialLookupHint,
   normalizeGbtHeading,
   parseStandardClauses,
   detectModalShift,

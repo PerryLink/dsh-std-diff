@@ -52,4 +52,8 @@ test('diffStandards handles synthetic GB 99999 vs T/PLDEMO, SEP extraction, OCR 
   assert.ok(report.hierarchyWarnings.length >= 2)
   const c41 = report.matrix.find((m) => m.clauseId === '4.1')
   assert.equal(c41.comparisons[0].numericDiffs[0].ratio, 0.5)
+
+  assert.equal(report.officialLookupHints.length, 2)
+  assert.equal(report.officialLookupHints[0].officialDomain, 'openstd.samr.gov.cn')
+  assert.equal(report.officialLookupHints[1].officialDomain, 'ttbz.org.cn')
 })
