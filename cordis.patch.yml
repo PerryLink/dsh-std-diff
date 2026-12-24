@@ -1,2 +1,4 @@
-plugins:
-  dsh-std-diff: {}
+- insert:
+    - id: dsh-std-diff
+      name: dsh-std-diff
+      config: {}
