@@ -31,6 +31,10 @@ export function makeStdDiffCompareTool() {
         description: 'Array of { stdCode, title?, text } for one or more target standards.',
       },
     },
+    output: {
+      schema: { type: 'object', additionalProperties: true },
+      render: (_args, value) => [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value ?? null) }],
+    },
     async execute(args) {
       const req = args ?? {}
       if (!req.baseline || !Array.isArray(req.targets) || req.targets.length === 0) {
