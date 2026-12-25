@@ -4,7 +4,7 @@
 *Offline-first BYOD Chinese standards (GB, GB/T, T/) clause parser, modal-verb & unit diff engine, and multi-standard comparison matrix for DeepSeek Harness.*
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Community plugin, unaffiliated with DeepSeek · [简体中文](README.md) | English
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Community plugin, unaffiliated with DeepSeek · [简体中文](README.md) | English
 <!-- /automd:compat -->
 
 > **Copyright & Compliance Boundary**: Runs strictly offline (`network:none`), **never scrapes `.gov.cn` or standards portals**, and **never bundles copyrighted GB/T or T/ full texts** (fixtures use synthetic `GB/T 99999.1` and `T/PLDEMO` codes only). Outputs are engineering comparison aids and do not constitute formal conformity certification.
@@ -66,7 +66,7 @@ Stateless and zero-config by default; see [docs/configuration.md](docs/configura
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`.
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0`.
 - **Node.js**: `>=24.9.0 <25`.
 - **Pure ESM**: Zero runtime dependencies; Linux, macOS, and Windows.
 

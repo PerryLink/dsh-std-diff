@@ -4,7 +4,7 @@
 *Offline-first BYOD Chinese standards (GB, GB/T, T/) clause parser, modal-verb & unit diff engine, and multi-standard comparison matrix for DeepSeek Harness.*
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | [English](README-en.md)
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | [English](README-en.md)
 <!-- /automd:compat -->
 
 > **合规与版权边界声明**：本插件默认 `network:none`，**不抓取国家标准全文公开系统或任何 `.gov.cn` 网站**，仓库与测试夹具中**绝不包含任何受版权保护的真实 GB/T 或 T/ 标准正文**（仅使用合成编号 `GB/T 99999.1` 与 `T/PLDEMO`）。输出仅作条款对照与工程核查辅助，不构成法定符合性认定。
@@ -74,7 +74,7 @@ node --test "test/*.test.mjs"
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.4.0-0`。
+- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.5.0-0`。
 - **Node.js**：`>=24.9.0 <25`。
 - **Cordis**：`@deepseek-ai/cordis ^4.0.5 || ~4.2.0-alpha.3`。
 - **纯 ESM**：零运行时外部依赖、无构建步骤，支持 Linux、macOS 与 Windows。
