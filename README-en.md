@@ -33,6 +33,8 @@ node scripts/verify-offline.mjs
 node --test "test/*.test.mjs"
 ```
 
+Try a first prompt in chat: `Compare these two standard texts and output the clause diff, modal-verb force shifts, and normalized unit comparison matrix`.
+
 ## Core Capabilities
 
 - **GB/T 1.1—2009/2020 Normalization**: Aligns `（规范性附录）` ↔ `（规范性）` and `（资料性附录）` ↔ `（资料性）` automatically.
