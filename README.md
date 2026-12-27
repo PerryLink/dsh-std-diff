@@ -1,10 +1,14 @@
 # dsh-std-diff
 
+[![npm version](https://img.shields.io/npm/v/dsh-std-diff?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-std-diff)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-std-diff?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-std-diff?ref=badge)
+
 **自带标准文本纯离线结构化对照——把国标与团标的条款差异、情态动词跃迁和量纲变化一次拉平。**
 *Offline-first BYOD Chinese standards (GB, GB/T, T/) clause parser, modal-verb & unit diff engine, and multi-standard comparison matrix for DeepSeek Harness.*
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | [English](README-en.md)
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | [English](README-en.md)
 <!-- /automd:compat -->
 
 > **合规与版权边界声明**：本插件默认 `network:none`，**不抓取国家标准全文公开系统或任何 `.gov.cn` 网站**，仓库与测试夹具中**绝不包含任何受版权保护的真实 GB/T 或 T/ 标准正文**（仅使用合成编号 `GB/T 99999.1` 与 `T/PLDEMO`）。输出仅作条款对照与工程核查辅助，不构成法定符合性认定。
@@ -12,6 +16,11 @@ DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 社区插
 ```sh
 dsh plugin --profile web add dsh-std-diff
 ```
+
+
+### 装完后第一句试试
+
+> 使用 dsh-std-diff 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ## 简介
 
@@ -42,6 +51,11 @@ node --test "test/*.test.mjs"
 ```
 
 安装后在对话中直接试一句：`对照我提供的两份标准文本，列出条款差异、情态动词收紧/放宽跃迁与量纲变化矩阵`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -76,7 +90,7 @@ node --test "test/*.test.mjs"
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-alpha.1 <0.5.0-0`。
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`。
 - **Node.js**：`>=24.9.0 <25`。
 - **Cordis**：`@deepseek-ai/cordis ^4.0.5 || ~4.2.0-alpha.3`。
 - **纯 ESM**：零运行时外部依赖、无构建步骤，支持 Linux、macOS 与 Windows。
