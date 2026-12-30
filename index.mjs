@@ -2,6 +2,7 @@
 
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import {
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
   STD_DIFF_DISCLAIMER,
   buildOfficialLookupHint,
   compareNumericUnits,
@@ -160,7 +161,7 @@ export function makeStdDiffCompareTool(fiberSignal) {
 
 export function apply(ctx) {
   const fiberSignal = ctx?.fiber?.signal
-  if (ctx?.fiber?.isDisposed || fiberSignal?.aborted) return
+  if (!isFiberLive(ctx)) return
   ctx.effect(() => ctx.tools.register(makeStdDiffCompareTool(fiberSignal)), 'std-diff: std_diff_compare')
 }
 
