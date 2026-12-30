@@ -8,7 +8,7 @@
 *Offline-first BYOD Chinese standards (GB, GB/T, T/) clause parser, modal-verb & unit diff engine, and multi-standard comparison matrix for DeepSeek Harness.*
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | [English](README-en.md)
+DSH `>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | [English](README-en.md)
 <!-- /automd:compat -->
 
 > **合规与版权边界声明**：本插件默认 `network:none`，**不抓取国家标准全文公开系统或任何 `.gov.cn` 网站**，仓库与测试夹具中**绝不包含任何受版权保护的真实 GB/T 或 T/ 标准正文**（仅使用合成编号 `GB/T 99999.1` 与 `T/PLDEMO`）。输出仅作条款对照与工程核查辅助，不构成法定符合性认定。
@@ -20,7 +20,7 @@ dsh plugin --profile web add dsh-std-diff
 
 ### 装完后第一句试试
 
-> 使用 dsh-std-diff 对当前工作区执行一次快速检查并输出结构化摘要。
+> 用 `std_diff_compare` 对照我提供的两份标准文本，列出条款差异、情态动词收紧/放宽跃迁与量纲变化矩阵。
 
 ## 简介
 
@@ -90,8 +90,8 @@ node --test "test/*.test.mjs"
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`。
-- **Node.js**：`>=24.9.0 <25 || >=26.13.1`。
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式）。
+- **Node.js**：`^24.22.3 || >=26.13.1`。
 - **Cordis**：`@deepseek-ai/cordis ^4.0.5 || ~4.2.0-alpha.3`。
 - **纯 ESM**：零运行时外部依赖、无构建步骤，支持 Linux、macOS 与 Windows。
 

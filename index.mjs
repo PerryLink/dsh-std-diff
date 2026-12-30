@@ -14,18 +14,15 @@ import {
 export const name = 'std-diff'
 export const inject = ['tools']
 
-function mergeSignals(fiberSignal, execSignal) {
-  const signals = [fiberSignal, execSignal].filter(Boolean)
-  if (signals.length === 0) return undefined
-  if (signals.length === 1) return signals[0]
-  return typeof AbortSignal.any === 'function' ? AbortSignal.any(signals) : signals[0]
+function isAborted(fiberSignal, execSignal) {
+  return Boolean(fiberSignal?.aborted || execSignal?.aborted)
 }
 
 export function makeStdDiffCompareTool(fiberSignal) {
   return defineTool({
     name: 'std_diff_compare',
     description:
-      'Compare a baseline standard text (BYOD GB / GB/T / T/) against one or more target standard texts offline, reporting GB/T 1.1 heading normalization, modal-verb force shifts, unit-normalized numeric diffs with >100x anomaly alerts, SEP patent disclosures, OCR gaps, and Standardization Law Art. 21 hierarchy warnings.',
+      'Compare a baseline standard text (BYOD GB / GB/T / T/) against one or more target standard texts offline, reporting GB/T 1.1 heading normalization, modal-verb force shifts, unit-normalized…',
     isConcurrencySafe: () => true,
     parameters: {
       baseline: {
@@ -40,12 +37,118 @@ export function makeStdDiffCompareTool(fiberSignal) {
       },
     },
     output: {
-      schema: { type: 'object', additionalProperties: true },
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          ok: { type: 'boolean' },
+          error: { type: 'string' },
+          result: {
+            type: 'object',
+            additionalProperties: false,
+            properties: {
+              disclaimer: { type: 'string' },
+              baseline: {
+                type: 'object',
+                additionalProperties: false,
+                properties: {
+                  stdCode: { type: 'string' },
+                  tier: { type: 'string' },
+                  clauseCount: { type: 'number' },
+                  sepDisclosures: { type: 'array', items: { type: 'string' } },
+                  ocrGapClauses: { type: 'array', items: { type: 'string' } },
+                },
+              },
+              targets: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  additionalProperties: false,
+                  properties: {
+                    stdCode: { type: 'string' },
+                    tier: { type: 'string' },
+                    clauseCount: { type: 'number' },
+                    sepDisclosures: { type: 'array', items: { type: 'string' } },
+                    ocrGapClauses: { type: 'array', items: { type: 'string' } },
+                  },
+                },
+              },
+              hierarchyWarnings: { type: 'array', items: { type: 'string' } },
+              officialLookupHints: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  additionalProperties: false,
+                  properties: {
+                    stdCode: { type: 'string' },
+                    tier: { type: 'string' },
+                    officialPortalName: { type: 'string' },
+                    officialDomain: { type: 'string' },
+                    manualQueryHint: { type: 'string' },
+                  },
+                },
+              },
+              matrix: {
+                type: 'array',
+                items: {
+                  type: 'object',
+                  additionalProperties: false,
+                  properties: {
+                    clauseId: { type: 'string' },
+                    baselineTitle: { oneOf: [{ type: 'string' }, { type: 'null' }] },
+                    baselineOcrGap: { type: 'boolean' },
+                    comparisons: {
+                      type: 'array',
+                      items: {
+                        type: 'object',
+                        additionalProperties: false,
+                        properties: {
+                          stdCode: { type: 'string' },
+                          changeType: { type: 'string' },
+                          modalShift: {
+                            oneOf: [
+                              { type: 'null' },
+                              {
+                                type: 'object',
+                                additionalProperties: false,
+                                properties: {
+                                  baseModal: { oneOf: [{ type: 'string' }, { type: 'null' }] },
+                                  targetModal: { oneOf: [{ type: 'string' }, { type: 'null' }] },
+                                  shift: { type: 'string' },
+                                },
+                              },
+                            ],
+                          },
+                          numericDiffs: {
+                            type: 'array',
+                            items: {
+                              type: 'object',
+                              additionalProperties: false,
+                              properties: {
+                                dimension: { type: 'string' },
+                                baseline: { type: 'string' },
+                                target: { type: 'string' },
+                                ratio: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+                                equivalent: { type: 'boolean' },
+                                anomaly: { oneOf: [{ type: 'string' }, { type: 'null' }] },
+                              },
+                            },
+                          },
+                          ocrGap: { type: 'boolean' },
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
       render: (_args, value) => [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value ?? null) }],
     },
     async execute(args, exec) {
-      const signal = mergeSignals(fiberSignal, exec?.signal)
-      if (signal?.aborted) return { ok: false, error: 'std_diff_compare aborted' }
+      if (isAborted(fiberSignal, exec?.signal)) return { ok: false, error: 'std_diff_compare aborted' }
       const req = args ?? {}
       if (!req.baseline || !Array.isArray(req.targets) || req.targets.length === 0) {
         return { ok: false, error: 'baseline and non-empty targets[] are required' }
@@ -57,7 +160,7 @@ export function makeStdDiffCompareTool(fiberSignal) {
 
 export function apply(ctx) {
   const fiberSignal = ctx?.fiber?.signal
-  if (fiberSignal?.aborted) return
+  if (ctx?.fiber?.isDisposed || fiberSignal?.aborted) return
   ctx.effect(() => ctx.tools.register(makeStdDiffCompareTool(fiberSignal)), 'std-diff: std_diff_compare')
 }
 
