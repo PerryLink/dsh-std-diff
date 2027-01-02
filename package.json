@@ -1,6 +1,6 @@
 {
   "name": "dsh-std-diff",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Offline-first BYOD Chinese standards (GB, GB/T, T/) clause parser, modal-verb and unit diff engine, and multi-standard comparison matrix for DeepSeek Harness.",
   "author": "PerryLink",
   "license": "Apache-2.0",
