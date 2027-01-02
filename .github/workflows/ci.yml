@@ -21,6 +21,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
       - name: Copyright Guard (no real GB fixtures)
         run: node scripts/check-no-real-gb.mjs
       - name: Offline Dual Gate
