@@ -1,96 +1,51 @@
+<div align="center">
+
 # dsh-std-diff
 
-**Offline-first BYOD Chinese standards diffing — align GB, GB/T, and T/ clauses, modal-verb force shifts, and unit changes without network access.**
-*Offline-first BYOD Chinese standards (GB, GB/T, T/) clause parser, modal-verb & unit diff engine, and multi-standard comparison matrix for DeepSeek Harness.*
+**Offline-first BYOD Chinese standards (GB, GB/T, T/) clause comparison engine for DSH: clause alignment, modal-verb force shifts, unit normalization, SEP extraction, and mandatory-standard floor warnings**
 
-<!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Community plugin, unaffiliated with DeepSeek · [简体中文](README.md) | English
-<!-- /automd:compat -->
+> Built for Digital Staff Hub (DSH) `0.3.x / 0.4.x` · Node `^24.22.3 || >=26.13.1` · Cordis ID `dsh-std-diff`
 
-> **Copyright & Compliance Boundary**: Runs strictly offline (`network:none`), **never scrapes `.gov.cn` or standards portals**, and **never bundles copyrighted GB/T or T/ full texts** (fixtures use synthetic `GB/T 99999.1` and `T/PLDEMO` codes only). Outputs are engineering comparison aids and do not constitute formal conformity certification.
+[简体中文](README.md) · **English** · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-```sh
-dsh plugin --profile web add dsh-std-diff
-```
+</div>
 
-## Overview
+## Key Features
 
-`dsh-std-diff` is an offline BYOD (Bring Your Own Document) clause-comparison plugin for DeepSeek Harness (strictly separate from `dsh-standards`, which checks DSH plugin conventions). Feed lawfully obtained plain or extracted text of Chinese national (`GB`, `GB/T`) and association (`T/`) standards to get GB/T 1.1—2009/2020 heading normalization, clause alignment, normative modal-verb shift tracking, SI unit-normalized numeric diffs, and a multi-standard comparison matrix.
+- **Offline BYOD clause alignment**: Bring your own legitimately acquired GB / GB/T / T/ texts to parse clauses following GB/T 1.1 structure and produce a side-by-side matrix.
+- **Modal-verb force shift tracking (`modalShift`)**: Flags wording transitions between mandatory and optional obligations so strictness regressions stand out immediately.
+- **Unit normalization & OCR anomaly flags**: Normalizes numeric diffs, tags `>100x` jumps as `SUBSCRIPT_OR_OCR_ANOMALY`, and reports `ocrGapClauses`.
+- **Mandatory-standard floor & SEP extraction**: Emits Standardization Law Art. 21 `hierarchyWarnings` when targets weaken a `MANDATORY_GB` baseline and extracts `sepDisclosures`.
 
 ## Quick Start
 
-### 1. Install the plugin
+Install the plugin into your DSH profile:
 
-```sh
-dsh plugin --profile web add dsh-std-diff
+```bash
+dsh plugin --profile <name> add dsh-std-diff
 ```
 
-### 2. Run the 60-second local verification
+In a DSH session, pass your `baseline` standard and one or more `targets` to `std_diff_compare` to receive the structured diff matrix and warnings locally.
 
-```sh
-node scripts/check-no-real-gb.mjs
-node scripts/verify-offline.mjs
-node --test "test/*.test.mjs"
-```
+## Tool Reference
 
-Try a first prompt in chat: `Compare these two standard texts and output the clause diff, modal-verb force shifts, and normalized unit comparison matrix`.
-
-## Core Capabilities
-
-- **GB/T 1.1—2009/2020 Normalization**: Aligns `（规范性附录）` ↔ `（规范性）` and `（资料性附录）` ↔ `（资料性）` automatically.
-- **Modal-Verb Force Shifts**: Tracks `应/不应` (mandatory), `宜/不宜` (recommendation), `可/不必` (permission), and `能/不能` (capability), classifying changes as `STRICTER`, `RELAXED`, or `POLARITY_REVERSAL`.
-- **Unit Normalization & `>100x` Anomaly Alerts**: Normalizes `mg/kg` ↔ `μg/kg`, `MPa`/`kPa`/`Pa`, `mm`/`μm`, and `%`, flagging `>100x` jumps as `SUBSCRIPT_OR_OCR_ANOMALY`.
-- **Standardization Law Art. 21 Warnings**: Flags when a `GB/T` or `T/` target drops or relaxes clauses relative to a mandatory `GB` baseline.
-- **SEP Extraction & OCR-Gap Propagation**: Surfaces Standard Essential Patent disclosure notices and preserves `dsh-doc-anchor`'s `[需OCR/人工核查]` markers.
-
-## How It Works
-
-1. `parseStandardClauses` builds a clause map (`4.1`, `4.2.1`, `附录A`), normalizes headings, and records SEP snippets and OCR gaps.
-2. `diffStandards` aligns baseline and target clauses, runs `detectModalShift` and `compareNumericUnits`, and emits Standardization Law Art. 21 hierarchy warnings.
-3. The pure core is also exported at `dsh-std-diff/core` with zero Cordis host dependency.
-
-## Commands, Tools & UI
-
-| Surface | Kind | Network | Purpose |
-|---|---|---|---|
-| `std_diff_compare` | Model tool | `network:none` | Compare one baseline standard against one or more target standards offline |
-| `dsh-std-diff/core` | ESM subpath export | `network:none` | Host-free library (`diffStandards`, `parseStandardClauses`, `detectModalShift`, `compareNumericUnits`) |
+| Tool | Boundary | Description |
+| :--- | :--- | :--- |
+| `std_diff_compare` | Local read-only | Compares a baseline standard against target standards, returning a clause matrix, `modalShift`, `numericDiffs`, `sepDisclosures`, and `hierarchyWarnings` |
 
 ## Configuration
 
-Stateless and zero-config by default; see [docs/configuration.md](docs/configuration.md) for input schemas and output fields.
+This plugin is zero-configuration out of the box (`config: {}` in `cordis.patch.yml`), requiring no API keys, no external credentials, and no persistent storage. All inputs are passed per call to `std_diff_compare`; see [docs/configuration.md](docs/configuration.md).
 
-## Security Boundaries, Permissions & Known Limitations
+## Security & Isolation
 
-- **Proven Offline**: Declares `network:none`, `credentials:none`, `filesystem:read`; verified by static import checks plus a runtime `net-blackhole.mjs` hook. See [SECURITY.md](SECURITY.md) and [PRIVACY.md](PRIVACY.md).
-- **Zero Copyrighted Fixtures**: `scripts/check-no-real-gb.mjs` rejects real GB/GB-T/T/ codes in CI.
-- **No Built-In OCR**: Scanned PDFs should be pre-extracted via `dsh-doc-anchor` with `[需OCR/人工核查]` markers preserved.
+- **Declared `network:none` & `credentials:none`**: Runs completely offline with zero external requests and never uploads user texts.
+- **BYOD copyright hygiene**: Ships zero copyrighted real standard texts; processes only user-supplied inputs.
+- **Non-certification boundary**: Every response includes a mandatory `disclaimer`; results are internal review aids, not legal advice or formal certification.
 
-## Compatibility
+## Documentation & License
 
-- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`.
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`.
-- **Pure ESM**: Zero runtime dependencies; Linux, macOS, and Windows.
-
-## Extensions & Advanced Usage
-
-- Pass multiple target documents into `std_diff_compare` to build a `1 vs N` standards comparison matrix in one call.
-
-## FAQ
-
-**Why is there no built-in scraper for national standards portals?**
-Recommended GB/T and association T/ standards are copyrighted; v1 is strictly offline BYOD so users only process texts they lawfully hold.
-
-## Ecosystem & Interoperability
-
-Pairs with `dsh-doc-anchor`, `dsh-research-core`, and `dsh-rulepacks`.
-
-## Development & License
-
-```sh
-node scripts/check-no-real-gb.mjs
-node scripts/verify-offline.mjs
-node --test "test/*.test.mjs"
-```
-
-Licensed under [Apache-2.0](LICENSE). See [CHANGELOG.md](CHANGELOG.md).
+- Parameter & output reference: [docs/configuration.md](docs/configuration.md)
+- Market copy: [docs/MARKET-en.md](docs/MARKET-en.md) · [docs/MARKET-zh.md](docs/MARKET-zh.md)
+- Screenshot storyboard: [docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)
+- License: [LICENSE](LICENSE)
